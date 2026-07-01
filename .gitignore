@@ -1,0 +1,32 @@
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Application data (uploaded PDFs, vector index, extracted text) — never ship customer data
+data/raw_pdfs/*
+data/processed/*
+data/index/*
+!data/raw_pdfs/.gitkeep
+!data/processed/.gitkeep
+!data/index/.gitkeep
+
+# TLS certificate material - never commit real certs/keys
+certs/*
+!certs/README.md
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

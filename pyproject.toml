@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 120
+exclude = [".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "eval: slow retrieval-quality regression tests that load real ML models (excluded by default; run with -m eval)",
+]

@@ -1,0 +1,28 @@
+# Caddy reverse-proxy config for the TLS overlay (docker-compose.tls.yml).
+#
+# Simpler alternative (recommended if SAIL's internal DNS supports it): give the UI
+# and API separate subdomains instead of path-based routing, e.g.:
+#
+#   chat.sail.internal {
+#       tls /etc/caddy/certs/cert.pem /etc/caddy/certs/key.pem
+#       reverse_proxy ui:8501
+#   }
+#   chat-api.sail.internal {
+#       tls /etc/caddy/certs/cert.pem /etc/caddy/certs/key.pem
+#       reverse_proxy backend:8000
+#   }
+#
+# Path-based routing (used below) works with a single hostname instead.
+
+{$SAIL_HOSTNAME:localhost} {
+	tls /etc/caddy/certs/cert.pem /etc/caddy/certs/key.pem
+
+	@backend_paths path /health /docs /openapi.json /redoc /collections* /upload /chat* /jobs* /pdfs* /viewer*
+	handle @backend_paths {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy ui:8501
+	}
+}

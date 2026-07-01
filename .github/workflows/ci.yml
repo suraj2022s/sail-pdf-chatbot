@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check backend ui scripts tests
+
+      - name: Test (fast, offline, mocked models)
+        run: pytest -m "not eval" --cov=backend --cov-report=term-missing
+
+  eval:
+    # Slow retrieval-quality regression suite: loads real embedding + reranker models, so
+    # it's manually triggered rather than run on every push/PR. See tests/eval/ and the
+    # README's Testing section.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Eval suite (real models, downloads from Hugging Face)
+        run: pytest tests/eval -m eval --cov=backend --cov-report=term-missing

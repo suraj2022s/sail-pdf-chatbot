@@ -1,0 +1,27 @@
+﻿<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>PDF Viewer</title>
+    <style>
+      html,body { height:100%; margin:0; }
+      #wrap { height:100%; display:flex; flex-direction:column; }
+      header { padding:8px 12px; font-family:system-ui, sans-serif; background:#0f172a; color:#fff; }
+      iframe { flex:1; width:100%; border:0; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <header id="hdr">PDF Viewer</header>
+      <iframe id="frame" src="" allow="fullscreen"></iframe>
+    </div>
+    <script>
+      const p = new URLSearchParams(location.search);
+      const file = p.get("file") || "";
+      // Keep any hash (#page=.. etc.) in location.hash and forward it to the PDF
+      const anchor = location.hash || "";
+      document.getElementById("hdr").textContent = "PDF Viewer — " + decodeURIComponent(file.split("/").pop() || "document.pdf");
+      document.getElementById("frame").src = file + anchor;
+    </script>
+  </body>
+</html>

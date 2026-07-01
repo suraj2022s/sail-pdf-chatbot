@@ -1,0 +1,30 @@
+[
+  {
+    "id": "q_founder",
+    "question": "Who founded the company and in what year?",
+    "expected_doc": "eval_sample.pdf",
+    "expected_page": 2,
+    "expected_keywords": ["Jane Whitfield", "1987"]
+  },
+  {
+    "id": "q_hq_location",
+    "question": "Where is the company's headquarters located?",
+    "expected_doc": "eval_sample.pdf",
+    "expected_page": 3,
+    "expected_keywords": ["Millbrook", "headquarters"]
+  },
+  {
+    "id": "q_cert_code",
+    "question": "What is QRX-88231-Z?",
+    "expected_doc": "eval_sample.pdf",
+    "expected_page": 254,
+    "expected_keywords": ["QRX-88231-Z", "ISO 9001"]
+  },
+  {
+    "id": "q_product_code",
+    "question": "Tell me about ZT-940.",
+    "expected_doc": "eval_sample.pdf",
+    "expected_page": 255,
+    "expected_keywords": ["ZT-940", "fastener"]
+  }
+]
